@@ -1,0 +1,17 @@
+# Restrict duplicate homepage listings, not game pages or static assets.
+User-agent: *
+Disallow: /admin/
+Disallow: /?seed=
+Disallow: /?*&seed=
+Disallow: /?sort=rand
+Disallow: /?*&sort=rand
+Disallow: /index.php?seed=
+Disallow: /index.php?*&seed=
+Disallow: /index.php?sort=rand
+Disallow: /index.php?*&sort=rand
+
+# Keep AdSense's content crawler able to inspect ad-bearing pages.
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://play.duyuanjin2009.site/sitemap.xml

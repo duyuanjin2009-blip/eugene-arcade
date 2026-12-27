@@ -1,0 +1,17 @@
+{
+  "name": "eugene-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "node tests/dev.cjs",
+    "test:runtime": "node --test tests/workerd.cjs"
+  },
+  "devDependencies": {
+    "miniflare": "4.20260730.0"
+  }
+}

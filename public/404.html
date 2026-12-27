@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>404 页面走丢了 - 我的游戏大全</title>
+<meta name="description" content="页面未找到，但我的游戏大全还有 海量免费在线网页小游戏等你畅玩，打开即玩无需下载！">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/favicon.png">
+<script>
+try {
+  var t = localStorage.getItem('hy-theme');
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<style>
+:root {
+  --bg: #0e1016;
+  --panel: #161922;
+  --panel-2: #1d212c;
+  --line: #262b38;
+  --text: #e8eaf0;
+  --muted: #8b93a7;
+  --pri: #7c5cff;
+  --pri-2: #9b82ff;
+  --pri-soft: rgba(124, 92, 255, .15);
+  --cyan: #2ee6d6;
+  --pink: #ff5c97;
+  --gold: #ffb547;
+  --radius: 14px;
+}
+[data-theme=light] {
+  --bg: #f4f5f9;
+  --panel: #ffffff;
+  --panel-2: #eef0f6;
+  --line: #e2e6f0;
+  --text: #1b1e27;
+  --muted: #646c7f;
+  --pri-soft: rgba(124, 92, 255, .10);
+  --cyan: #0891b2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  display: flex;
+  flex-direction: column;
+  background-image:
+    radial-gradient(640px circle at 12% 8%, rgba(124, 92, 255, .13), transparent 58%),
+    radial-gradient(560px circle at 88% 12%, rgba(46, 230, 214, .10), transparent 58%);
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* Topbar */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  border-bottom: 1px solid var(--line);
+}
+.top-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  height: 58px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  font-size: 17px;
+}
+.brand .logo-ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--pri), #c05cff);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  box-shadow: 0 4px 14px rgba(124, 92, 255, .32);
+}
+.top-acts { display: flex; align-items: center; gap: 8px; }
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color .18s, transform .18s;
+}
+.tbtn:hover { border-color: var(--pri); transform: translateY(-1px); }
+.tbtn.ic { width: 36px; padding: 0; justify-content: center; font-size: 15px; }
+
+/* Main Container */
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 84px;
+  flex: 1;
+}
+
+/* 404 Hero Card */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 36px 28px 32px;
+  text-align: center;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .10);
+}
+[data-theme=dark] .hero-card { box-shadow: 0 18px 46px rgba(0, 0, 0, .38); }
+.hero-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--pri), #c05cff, var(--pink), var(--gold));
+}
+
+.err-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  background: var(--pri-soft);
+  color: var(--pri-2);
+  border: 1px solid color-mix(in srgb, var(--pri) 30%, transparent);
+  margin-bottom: 12px;
+}
+[data-theme=light] .err-pill { color: var(--pri); }
+
+.code-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.err-code {
+  font-size: clamp(64px, 12vw, 96px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--pri) 0%, #c05cff 50%, var(--pink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.float-pad {
+  font-size: clamp(44px, 8vw, 62px);
+  display: inline-block;
+  animation: bob 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(124, 92, 255, .28));
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-8px) rotate(6deg); }
+}
+
+.hero-card h1 {
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.hero-sub {
+  color: var(--muted);
+  font-size: 14.5px;
+  max-width: 560px;
+  margin: 0 auto 10px;
+}
+.bad-path {
+  display: inline-block;
+  max-width: 90%;
+  margin: 2px auto 18px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Search Bar */
+.search-form {
+  max-width: 500px;
+  margin: 0 auto 20px;
+  position: relative;
+}
+.search-form input {
+  width: 100%;
+  height: 46px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 0 54px 0 20px;
+  font: inherit;
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.search-form input:focus {
+  border-color: var(--pri);
+  background: var(--panel);
+  box-shadow: 0 0 0 4px var(--pri-soft);
+}
+.search-form button {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: linear-gradient(135deg, var(--pri), #c05cff);
+  color: #fff;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  transition: transform .15s;
+}
+.search-form button:hover { transform: scale(1.06); }
+
+/* Action Buttons */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--pri); }
+.btn.pri {
+  border: 0;
+  background: linear-gradient(135deg, var(--pri), #c05cff);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(124, 92, 255, .34);
+}
+.btn.pri:hover { box-shadow: 0 10px 26px rgba(124, 92, 255, .48); }
+.btn.hot {
+  border-color: color-mix(in srgb, var(--pink) 36%, var(--line));
+  background: color-mix(in srgb, var(--pink) 10%, var(--panel));
+  color: var(--pink);
+}
+#guess-wrap { margin-top: 12px; display: none; }
+.guess-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--pri-2);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--pri-soft);
+}
+[data-theme=light] .guess-link { color: var(--pri); }
+.guess-link:hover { text-decoration: underline; }
+
+/* Live Recommended Games Section */
+.sec {
+  margin-top: 28px;
+}
+.sec-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.sec-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sec-h h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.seg button.on {
+  background: var(--pri);
+  color: #fff;
+}
+.swap-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color .18s, border-color .18s;
+}
+.swap-btn:hover { color: var(--pri-2); border-color: var(--pri); }
+[data-theme=light] .swap-btn:hover { color: var(--pri); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+.gc {
+  display: block;
+  background: var(--panel);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.gc:hover {
+  transform: translateY(-4px);
+  border-color: var(--pri);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .18);
+}
+.gc-img {
+  display: block;
+  aspect-ratio: 3 / 2;
+  background: var(--panel-2);
+  overflow: hidden;
+}
+.gc-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .28s;
+}
+.gc:hover .gc-img img { transform: scale(1.05); }
+.gc-body {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 10px;
+}
+.gc-name {
+  flex: 1;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gc-clicks {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.skel {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  overflow: hidden;
+}
+.skel-img {
+  aspect-ratio: 3 / 2;
+  background: linear-gradient(90deg, var(--panel-2) 25%, var(--line) 50%, var(--panel-2) 75%);
+  background-size: 200% 100%;
+  animation: sh 1.3s infinite;
+}
+.skel-t {
+  height: 14px;
+  margin: 10px;
+  border-radius: 6px;
+  background: var(--panel-2);
+}
+@keyframes sh { to { background-position: -200% 0; } }
+
+/* Category Chips */
+.cats-box {
+  margin-top: 26px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.cats-box h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all .18s;
+}
+.chip:hover {
+  background: var(--pri);
+  border-color: var(--pri);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 16px 14px 86px; }
+  .hero-card { padding: 26px 16px 24px; border-radius: 18px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .actions .btn { flex: 1 1 130px; height: 40px; padding: 0 14px; font-size: 13.5px; }
+  .cats-box { padding: 16px; }
+}
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="/">
+        <span class="logo-ic">🐬</span>
+        <span>我的游戏大全</span>
+      </a>
+      <div class="top-acts">
+        <a class="tbtn" href="/" target="_blank" rel="noopener">🏠 返回首页</a>
+        <button class="tbtn ic" id="themeBtn" type="button" aria-label="切换深色/浅色">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-card">
+      <div class="err-pill">✦ ERROR 404 · GAME OVER</div>
+      <div class="code-row">
+        <span class="err-code">404</span>
+        <span class="float-pad" aria-hidden="true">🎮</span>
+      </div>
+      <h1>哎呀，这一关地图走丢了！</h1>
+      <p class="hero-sub">你访问的游戏或页面可能已更名、移动或下架。别急，本站还有 2,100+ 款免下载网页小游戏，打开即玩～</p>
+      <div class="bad-path" id="bad-path" hidden></div>
+
+      <form class="search-form" action="/" method="get" role="search">
+        <input id="q" name="search" placeholder="搜一下想玩的游戏（如：2048、植物大战僵尸、马里奥…）" autocomplete="off" enterkeyhint="search">
+        <button type="submit" aria-label="搜索">🔍</button>
+      </form>
+
+      <div class="actions">
+        <a class="btn pri" href="/">🏠 返回游戏首页</a>
+        <a class="btn hot" href="/random_game.php">🎲 随机开玩一款</a>
+        <a class="btn" href="/?category=all&amp;sort=new">🆕 浏览最近上新</a>
+      </div>
+      <div id="guess-wrap">
+        <a id="guess-link" class="guess-link" href="/"></a>
+      </div>
+    </section>
+
+    <section class="sec" aria-label="推荐游戏">
+      <div class="sec-h">
+        <div class="sec-left">
+          <h2>🔥 既然来了，先玩一局？</h2>
+          <div class="seg" role="tablist">
+            <button type="button" class="on" data-sort="rec">本站热门</button>
+            <button type="button" data-sort="new">最近上新</button>
+          </div>
+        </div>
+        <button type="button" class="swap-btn" id="swapBtn">🔄 换一批</button>
+      </div>
+      <div class="grid" id="rec-grid">
+        <div class="skel"><div class="skel-img"></div><div class="skel-t"></div></div>
+        <div class="skel"><div class="skel-img"></div><div class="skel-t"></div></div>
+        <div class="skel"><div class="skel-img"></div><div class="skel-t"></div></div>
+        <div class="skel"><div class="skel-img"></div><div class="skel-t"></div></div>
+        <div class="skel"><div class="skel-img"></div><div class="skel-t"></div></div>
+        <div class="skel"><div class="skel-img"></div><div class="skel-t"></div></div>
+      </div>
+    </section>
+
+    <section class="cats-box" aria-label="热门游戏分类">
+      <h3>🧭 按玩法快速找游戏</h3>
+      <div class="chips">
+        <a class="chip" href="/?category=all">🎮 全部游戏</a>
+        <a class="chip" href="/?category=%E7%BD%91%E9%A1%B5%E6%B8%B8%E6%88%8F">🌐 网页游戏</a>
+        <a class="chip" href="/?category=fc%E7%BA%A2%E7%99%BD%E6%9C%BA">🕹️ FC红白机</a>
+        <a class="chip" href="/?category=GBA">👾 GBA</a>
+        <a class="chip" href="/?category=%E5%8A%A8%E4%BD%9C%E5%86%92%E9%99%A9">⚡ 动作冒险</a>
+        <a class="chip" href="/?category=%E7%9B%8A%E6%99%BA%E8%A7%A3%E8%B0%9C">🧩 益智解谜</a>
+        <a class="chip" href="/?category=%E8%A1%97%E6%9C%BA%E6%8C%91%E6%88%98">🕹️ 街机挑战</a>
+        <a class="chip" href="/?category=%E4%BD%93%E8%82%B2%E7%AB%9E%E9%80%9F">🏎️ 体育竞速</a>
+        <a class="chip" href="/?category=%E6%9E%AA%E6%88%98%E5%B0%84%E5%87%BB">🎯 枪战射击</a>
+        <a class="chip" href="/?category=%E5%B9%B3%E5%8F%B0%E8%B7%B3%E8%B7%83">🍄 平台跳跃</a>
+        <a class="chip" href="/?category=%E4%BC%91%E9%97%B2">☕ 休闲</a>
+        <a class="chip" href="/?category=%E6%A3%8B%E7%89%8C%E6%A1%8C%E6%B8%B8">🀄 棋牌桌游</a>
+        <a class="chip" href="/?category=%E7%AD%96%E7%95%A5%E6%88%98%E6%A3%8B">🏰 策略战棋</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    // 1. Theme toggle synced with homepage hy-theme
+    document.getElementById('themeBtn').onclick = function () {
+      var h = document.documentElement;
+      var next = h.dataset.theme === 'dark' ? 'light' : 'dark';
+      h.dataset.theme = next;
+      try { localStorage.setItem('hy-theme', next); } catch (e) {}
+    };
+
+    // 2. Show requested missing path & offer smart keyword search hint
+    var path = '';
+    try { path = decodeURIComponent(location.pathname || ''); } catch (e) { path = location.pathname || ''; }
+    if (path && path !== '/' && path !== '/404.html') {
+      var bp = document.getElementById('bad-path');
+      bp.textContent = '请求地址：' + path;
+      bp.hidden = false;
+      var seg = path.replace(/^\/+|\/+$/g, '').split('/').pop() || '';
+      var kw = seg.replace(/\.(html?|php)$/i, '').replace(/[-_]+/g, ' ').trim();
+      if (kw && kw.length >= 2 && !/^\d+$/.test(kw)) {
+        var gw = document.getElementById('guess-wrap');
+        var gl = document.getElementById('guess-link');
+        gl.href = '/?search=' + encodeURIComponent(kw);
+        gl.textContent = '🔍 尝试站内搜索「' + kw.slice(0, 24) + '」→';
+        gw.style.display = 'block';
+      }
+    }
+
+    // 3. Load 6 real playable games from homepage AJAX endpoint
+    var grid = document.getElementById('rec-grid');
+    var swapBtn = document.getElementById('swapBtn');
+    var curSort = 'rec';
+    var offset = 0;
+
+    function loadGames() {
+      swapBtn.disabled = true;
+      swapBtn.textContent = '加载中…';
+      var q = new URLSearchParams({ ajax: 'row', cat: 'all', sort: curSort, offset: String(offset), limit: '6' });
+      fetch('/?' + q.toString())
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.html) {
+            grid.innerHTML = d.html;
+            offset = d.done ? 0 : offset + 6;
+            if (offset >= 36) offset = 0;
+          } else {
+            grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:18px 0">点击上方「返回游戏首页」或「随机开玩」立即开始～</p>';
+          }
+        })
+        .catch(function () {
+          grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:18px 0">点击上方「返回游戏首页」或「随机开玩」立即开始～</p>';
+        })
+        .finally(function () {
+          swapBtn.disabled = false;
+          swapBtn.textContent = '🔄 换一批';
+        });
+    }
+
+    document.querySelectorAll('.seg button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.seg button').forEach(function (b) { b.classList.remove('on'); });
+        btn.classList.add('on');
+        curSort = btn.dataset.sort || 'rec';
+        offset = 0;
+        loadGames();
+      });
+    });
+    swapBtn.addEventListener('click', loadGames);
+    loadGames();
+
+    // 4. Preserve click counter tracking for recommended cards
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.gc');
+      if (!a || !a.dataset.name) return;
+      try {
+        var b = new URLSearchParams();
+        b.set('game_name', a.dataset.name);
+        if (navigator.sendBeacon) navigator.sendBeacon('/update_clicks.php', b);
+        else fetch('/update_clicks.php', { method: 'POST', body: b, keepalive: true });
+      } catch (_) {}
+    });
+  })();
+  </script>
+  <script src="/rank/hy-dock.js" defer></script>
+</body>
+</html>
